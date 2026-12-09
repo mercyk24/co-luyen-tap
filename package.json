@@ -17,7 +17,7 @@
     "load": "node tools/net/load-signal.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.65.2",
     "eslint": "10.15.0"
   },
   "engines": {
