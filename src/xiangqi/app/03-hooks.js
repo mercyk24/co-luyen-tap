@@ -73,6 +73,9 @@
         const puz = f => PUZZLES.filter(f).map(p => 'puz:' + p.id), tac = f => TACTICS.filter(f).map(p => 'tac:' + p.id);
         return [puz(p => p.n <= 2), tac(p => p.rating < 1200), puz(p => p.n === 3 || p.n === 4).concat(tac(p => p.rating >= 1200))];
       },
+      // Độ khó ước lượng của từng bài, cùng thang với hạng bài chiến thuật: chiếu hết tính theo số nước
+      levels() { return PUZZLES.map(p => ['puz:' + p.id, [500, 800, 1050, 1300, 1500, 1700][p.n - 1] || 1700]).concat(TACTICS.map(p => ['tac:' + p.id, p.rating])); },
+      done(ref) { return !!(ref.indexOf('puz:') === 0 ? Puz : Tac).done[ref.slice(4)]; },
       extra() { return Tac.minePool().map(p => 'tac:' + p.id); },   // "Lỗi của bạn" chưa thuộc
       open(ref) {
         const id = ref.slice(4);

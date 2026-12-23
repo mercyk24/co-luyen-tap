@@ -72,6 +72,7 @@
         if (k === 'games' && !(Array.isArray(v) && v.every(g => g && /^g[A-Za-z0-9_-]{1,40}$/.test(g.id) && isFinite(g.t) && Array.isArray(g.moves)))) return null;
         if (k === 'mine' && !(Array.isArray(v) && v.every(m => m && typeof m.id === 'string' && /^m[A-Za-z0-9_-]{0,40}$/.test(m.id)))) return null;
         if ((k === 'review' || k === 'daily') && !Train.valid(k, v)) return null;
+        if (k === 'rate' && !Rate.valid(v)) return null;
         if (GAME.checkKey && !GAME.checkKey(k, v)) return null;
         data[k] = raw;
       }

@@ -20,7 +20,7 @@ Ba loại cờ dùng chung một khung:
 
 Mỗi loại cờ có luật, tiến độ, ván đã lưu, cài đặt và phòng chơi qua mạng riêng, không lẫn sang nhau.
 
-Cả ba loại cờ đều có **bài hằng ngày** (ba bài dễ, vừa, khó, đếm chuỗi ngày liên tiếp) và **ôn tập theo lịch**: bài làm sai tự quay lại sau 1, 3 và 7 ngày.
+Cả ba loại cờ đều có **bài hằng ngày** (ba bài dễ, vừa, khó, đếm chuỗi ngày liên tiếp) và **ôn tập theo lịch**: bài làm sai tự quay lại sau 1, 3 và 7 ngày. Mỗi loại cờ có **điểm trình độ** riêng, lượt **bài hợp sức** chọn theo điểm đó và trang **Tiến bộ** với biểu đồ theo ngày.
 
 ## Cờ Tướng
 

@@ -30,8 +30,7 @@
     },
     open(id) {
       const p = this.list.find(x => x.id === id); if (!p) return;
-      Train.begin();
-      this.gen++; this.cur = p; this.pos = GO.Pos.fromFen(p.fen); this.left = p.n; this.solved = false; this.viewed = false; this.busy = false; this.hint = null; this.last = null;
+      this.gen++; this.cur = p; Train.begin(this.ref()); this.pos = GO.Pos.fromFen(p.fen); this.left = p.n; this.solved = false; this.viewed = false; this.busy = false; this.hint = null; this.last = null;
       $('#puz-list-wrap').hidden = true; $('#puz-play').hidden = false; $('#puz-next').hidden = true;
       $('#puz-title').textContent = 'Bài ' + p.id + ' · ' + GAME.sides[this.pos.side] + ' đi · bắt trong ' + p.n + ' nước';
       this.status('Bắt nhóm quân có dấu chấm đỏ. Mỗi nước của bạn, máy sẽ chạy thoát hết sức có thể.');

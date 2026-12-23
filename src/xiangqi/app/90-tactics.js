@@ -67,7 +67,7 @@
       this.ctx = { pos: XQ.Pos.fromFen(p.fen), sel: -1, targets: [] };
       this.user = p.side === 'b' ? 1 : 0;
       this.busy = false; this.solved = false; this.hint = null; this.hintStage = 0; this.errors = 0; this.last = null; this.notes = []; this.sessionMsg = '';
-      Train.begin();
+      Train.begin(this.mode === 'free' ? this.ref() : '');
       this.board.setFlip(this.user === 1);
       $('#tac-list-wrap').hidden = true; $('#tac-play').hidden = false;
       this.draw();

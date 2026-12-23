@@ -63,6 +63,9 @@
         const puz = f => PUZZLES.filter(f).map(p => 'puz:' + p.id), tac = f => TACTICS.filter(f).map(p => 'tac:' + p.id);
         return [puz(p => p.n <= 2), tac(p => p.r < 1400), tac(p => p.r >= 1400 && p.r < 1900)];
       },
+      // Độ khó của từng bài: điểm Lichess
+      levels() { return PUZZLES.map(p => ['puz:' + p.id, p.r]).concat(TACTICS.map(p => ['tac:' + p.id, p.r])); },
+      done(ref) { return !!(ref.indexOf('puz:') === 0 ? Puz : Tac).done[ref.slice(4)]; },
       extra() { return Tac.minePool().map(p => 'tac:' + p.id); },   // "Lỗi của bạn" chưa thuộc
       open(ref) {
         const id = ref.slice(4);

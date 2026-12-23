@@ -15,7 +15,7 @@ test('trang chủ: chọn loại cờ, link mời cũ của cờ tướng vẫn 
   await page.goto('index.html');
   await expect(page.locator('#g-chess')).toHaveClass(/last/);       // đánh dấu loại cờ chơi gần nhất
   await page.goto('about:blank');
-  await page.goto('index.html#phong=ABC234');
+  await page.goto('index.html#phong=ABC234', { waitUntil: 'commit' });   // trang tự chuyển hướng ngay nên không chờ 'load'
   await page.waitForURL(/\/co-tuong\//);
   await page.waitForFunction(() => window.__xq && document.querySelector('#net-code').value === 'ABC234', null, { timeout: 20_000 });
 });

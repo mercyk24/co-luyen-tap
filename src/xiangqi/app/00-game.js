@@ -11,7 +11,7 @@
     store: 'xq_',                        // tiền tố localStorage (giữ nguyên từ trước để không mất dữ liệu người dùng)
     netPrefix: 'xqvn-',                  // tiền tố mã máy trên điểm hẹn
     keys: ['ai_side', 'ana_mode', 'games', 'mine', 'net_side', 'net_watch', 'nmode', 'op_stats', 'play_clock', 'play_level', 'play_mode',
-      'play_open', 'play_user', 'play_warn', 'puz_done', 'review', 'daily', 'done', 'puz_filter', 'tab', 'tac_band', 'tac_best', 'tac_done', 'tac_hist'],
+      'play_open', 'play_user', 'play_warn', 'puz_done', 'review', 'daily', 'rate', 'done', 'puz_filter', 'tab', 'tac_band', 'tac_best', 'tac_done', 'tac_hist'],
     fmt: msg => ndt(msg),                // thông báo có ký hiệu Hán: đổi sang cách ghi người dùng chọn
     fsf: {
       dir: '../engine/', nnue: 'xiangqi-c07e94a5c7cb.nnue', variant: 'xiangqi',

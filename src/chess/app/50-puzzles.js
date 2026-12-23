@@ -51,7 +51,7 @@
       this.ctx = { pos: CH.Pos.fromFen(p.fen), sel: -1, targets: [] };
       this.k = 0; this.busy = false; this.solved = false; this.hintStage = 0; this.errors = 0; this.hint = null; this.notes = [];
       this.last = p.pre ? [CH.sqParse(p.pre.slice(0, 2)), CH.sqParse(p.pre.slice(2, 4))] : null;
-      Train.begin();
+      Train.begin(this.ref());
       this.board.setFlip(p.side === 1);
       $('#puz-list-wrap').hidden = true; $('#puz-play').hidden = false;
       this.draw();

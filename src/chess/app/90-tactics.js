@@ -82,7 +82,7 @@
       this.user = p.side === 'b' ? 1 : 0;
       this.k = 0; this.busy = false; this.solved = false; this.hint = null; this.hintStage = 0; this.errors = 0; this.notes = []; this.sessionMsg = '';
       this.last = p.pre ? [CH.sqParse(p.pre.slice(0, 2)), CH.sqParse(p.pre.slice(2, 4))] : null;
-      Train.begin();
+      Train.begin(this.mode === 'free' ? this.ref() : '');
       this.board.setFlip(this.user === 1);
       $('#tac-list-wrap').hidden = true; $('#tac-play').hidden = false;
       this.draw();

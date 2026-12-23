@@ -169,6 +169,9 @@
       refs() { return PUZZLES.map(p => 'puz:' + p.id); },
       // Ba kho dễ, vừa, khó cho bài hằng ngày
       pools() { return [p => p.n === 1, p => p.n === 2, p => p.n >= 3].map(f => PUZZLES.filter(f).map(p => 'puz:' + p.id)); },
+      // Độ khó ước lượng của từng bài theo số nước cần để bắt
+      levels() { return PUZZLES.map(p => ['puz:' + p.id, [600, 900, 1200, 1450, 1650][p.n - 1] || 1650]); },
+      done(ref) { return Puz.done.has(+ref.slice(4)); },
       extra() { return []; },   // cờ vây không có "Lỗi của bạn"
       open(ref) { Puz.open(+ref.slice(4)); }
     },

@@ -3,9 +3,10 @@
   // ---------- Điều hướng ----------
   function showTab(name) {
     $$('.view').forEach(v => v.hidden = v.id !== 'v-' + name);
-    $$('.tab').forEach(t => t.classList.toggle('on', t.dataset.tab === name));
-    if (name !== 'ana') Store.set('tab', name);
+    $$('.tab').forEach(t => t.classList.toggle('on', t.dataset.tab === (name === 'prog' ? 'play' : name)));   // Tiến bộ là trang con của trang chủ
+    if (name !== 'ana' && name !== 'prog') Store.set('tab', name);
     HOOKS.boot.onTab(name);   // tab riêng của từng loại cờ: vẽ lại danh sách khi mở tab
+    if (name === 'prog') Rate.render();
     if (name === 'about') { Backup.render(); Privacy.render(); Report.render(); }
     Nav.peek = false; Nav.update();
     window.scrollTo(0, 0);
@@ -64,6 +65,7 @@
     Engine.init();
     Play.init();
     Train.init();
+    Rate.init();
     HOOKS.boot.init();       // các tab riêng của từng loại cờ (bài tập, khai cuộc, phân tích / xem lại ván…)
     HOOKS.boot.settings();   // tuỳ chọn riêng của từng loại cờ trong Cài đặt
     Backup.init();
@@ -104,5 +106,5 @@
   }
   // Đối tượng cho kiểm tra tự động: window.__xq (cờ tướng) / window.__xc (cờ vua) / window.__xv (cờ vây).
   // Phần chung ở đây; các module riêng (Puz, Tac, Op, Ana…) do HOOKS.boot.expose() thêm vào.
-  window[GAME.debug] = Object.assign({ Play, Store, Engine, Board, Backup, Keep, Privacy, Consent, Report, ErrLog, Nav, Net, Train, showTab, version: APP_VERSION }, HOOKS.boot.expose());
+  window[GAME.debug] = Object.assign({ Play, Store, Engine, Board, Backup, Keep, Privacy, Consent, Report, ErrLog, Nav, Net, Train, Rate, showTab, version: APP_VERSION }, HOOKS.boot.expose());
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

@@ -2,6 +2,17 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); số phiên bản theo [Semantic Versioning](https://semver.org/lang/vi/).
 
+## [2.6.0] – 2026-12-23
+
+### Thêm
+- **Điểm trình độ** cho từng loại cờ: tự giải đúng bài mới thì tăng, đi sai hay xem gợi ý, đáp án thì giảm. Mỗi bài chỉ tính lần đầu; bài trong chế độ tính giờ và "Lỗi của bạn" không tính.
+- **Bài hợp sức**: mỗi lượt 10 bài, bài kế tiếp chọn theo điểm vừa thay đổi.
+- **Tiến bộ**: biểu đồ điểm theo ngày (30 ngày, 90 ngày, tất cả), số bài, tỉ lệ tự giải đúng, chuỗi ngày và bảng số.
+- Điểm trình độ nằm trong tệp sao lưu (khoá `rate`).
+
+### Thay đổi
+- Trang chủ trên điện thoại xếp sát hơn để vẫn thấy đủ các nút luyện tập.
+
 ## [2.5.2] – 2026-12-23
 
 ### Thêm

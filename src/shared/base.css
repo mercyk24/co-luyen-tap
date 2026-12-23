@@ -162,3 +162,10 @@ a.tohub{color:var(--accent)}
 .setup #ai-start{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));z-index:2}body.nav-min .setup #ai-start{bottom:calc(16px + env(safe-area-inset-bottom))}
 @media(max-width:480px){.drill,.drill-t{gap:8px;padding:10px 8px}.drill-t .mt b{font-size:14px}.lvl{min-height:50px;padding:6px 12px}}
 .keep{margin-top:12px}.keep p{margin:2px 0}.keep .row{margin:8px 0 0}
+/* Trang Tiến bộ */
+.prog-top{display:flex;align-items:baseline;gap:10px}.prog-top b{font-size:40px;line-height:1.1}.prog p{margin:4px 0}
+#prog-chart svg{display:block;width:100%;touch-action:pan-y;cursor:crosshair}#prog-chart text{fill:var(--muted);font-size:12px}
+.p-grid{stroke:var(--line);stroke-width:1}.p-line{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.p-dot{fill:var(--accent);stroke:var(--card);stroke-width:2}.p-cur{stroke:var(--muted);stroke-width:1}
+.prog-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.prog-nums b{display:block;font-size:20px}.prog-nums small{font-size:13px}
+.prog table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.prog th,.prog td{text-align:left;padding:4px 0;border-bottom:1px solid var(--line)}
+@media(max-width:480px){#play-home .mode{min-height:72px;padding:9px 16px}#play-home .drill,#play-home .drill-t{min-height:52px;padding:6px 8px}}

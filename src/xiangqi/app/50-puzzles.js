@@ -31,7 +31,7 @@
       const p = PUZZLES.find(x => x.id === id); this.cur = p;
       this.ctx = { pos: XQ.Pos.fromFen(p.fen), sel: -1, targets: [] };
       this.remaining = p.n; this.busy = false; this.solved = false; this.hintStage = 0; this.errors = 0; this.hint = null; this.last = null; this.notes = [];
-      Train.begin();
+      Train.begin(this.ref());
       this.board.setFlip(p.side === 1);
       $('#puz-list-wrap').hidden = true; $('#puz-play').hidden = false;
       this.draw();

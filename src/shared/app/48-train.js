@@ -39,23 +39,25 @@
       const R = this.review(), t = this.today(), extra = HOOKS.train.extra();
       return Object.keys(R).filter(r => R[r].d <= t && this.exists(r)).sort((a, b) => R[a].d - R[b].d).concat(extra.filter(r => !R[r]));
     },
-    // Lời nhắc dưới bàn cờ sau khi giải xong: bao giờ gặp lại bài này
-    note(ref) {
+    // Lời nhắc dưới bàn cờ sau khi giải xong: điểm trình độ thay đổi ra sao, bao giờ gặp lại bài này
+    note(ref) { return [Rate.note(ref), this.when(ref)].filter(Boolean).join(' '); },
+    when(ref) {
       const e = this.review()[ref]; if (!e) return '';
       const n = e.d - this.today();
       return n <= 0 ? '' : 'Bài này sẽ quay lại để ôn ' + (n === 1 ? 'vào ngày mai.' : 'sau ' + n + ' ngày.');
     },
     noteHtml(ref) { const t = this.note(ref); return t ? '<br><span class="muted">' + esc(t) + '</span>' : ''; },
 
-    // ---- Các tab luyện tập gọi: begin khi mở bài, miss khi sai / xem gợi ý / xem đáp án, solved khi tự giải xong
-    begin() { this.missed = false; },
+    // ---- Các tab luyện tập gọi: begin khi mở bài (mã rỗng: bài không tính điểm trình độ, như khi chơi tính giờ), miss khi sai / xem gợi ý / xem đáp án, solved khi tự giải xong
+    begin(ref) { this.missed = false; Rate.begin(ref); },
     miss(ref) {
-      this.missed = true;
+      this.missed = true; Rate.result(ref, false);
       const R = this.review(); R[ref] = { s: 0, d: this.today() + this.GAPS[0] }; this.saveReview(R);
     },
     // Trả về true nếu bài vừa được coi là đã thuộc
     solved(ref) {
       let learnt = false;
+      if (!this.missed) Rate.result(ref, true);
       if (!this.missed && this.isDue(ref)) {
         const R = this.review(), s = (R[ref] ? R[ref].s : 0) + 1;
         if (s >= this.GAPS.length) { delete R[ref]; learnt = true; } else R[ref] = { s, d: this.today() + this.GAPS[s] };
@@ -96,22 +98,25 @@
     // ---- Lượt làm bài mở từ trang chủ: "Bài kế" đi theo danh sách của lượt, hết thì về trang chủ
     start(refs, name) {
       if (!refs.length) return;
-      this.sess = { left: refs.slice(), name, cur: '' }; this.step();
+      this.sess = { left: refs.slice(), name, cur: '', seen: [], from: Rate.get().r }; this.step();
     },
     step() {
-      const s = this.sess; s.cur = s.left.shift();
+      const s = this.sess; s.cur = s.left.shift(); s.seen.push(s.cur);
       showTab(s.cur.split(':')[0]); HOOKS.train.open(s.cur);
     },
     // Tab gọi khi bấm "Bài kế". Trả về false nếu bài đang mở không thuộc lượt nào (người dùng đã tự chọn bài khác)
     next(ref) {
       const s = this.sess;
       if (!s || s.cur !== ref) { this.sess = null; return false; }
+      // Lượt "Bài hợp sức": chọn từng bài một, theo điểm vừa thay đổi
+      if (s.name === 'fit' && s.seen.length < Rate.ROUND) { const r = Rate.pick(s.seen); if (r) s.left.push(r); }
       if (s.left.length) { this.step(); return true; }
       this.sess = null;
       const D = this.daily(), rest = this.dailyRefs(D.day).filter(r => !D.done.includes(r)).length;
       showTab('play'); Play.goHome();
       if (s.name === 'daily' && rest) toast('Còn ' + rest + ' bài hôm nay bạn chưa tự giải.');
       else if (s.name === 'review') toast('Xong lượt ôn tập.', 'ok');
+      else if (s.name === 'fit') { const r = Rate.get().r; toast('Xong ' + s.seen.length + ' bài. Điểm trình độ ' + r + ' (' + Rate.sign(r - s.from) + ').', 'ok'); }
       return true;
     },
 

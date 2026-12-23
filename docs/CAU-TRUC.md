@@ -91,6 +91,7 @@ Thứ tự ghép theo số đầu tên tệp, xen kẽ giữa hai thư mục:
 | 42 | `42-play-net.js` | chung | màn chơi qua mạng |
 | 45 | `45-net.js` | chung | kết nối WebRTC, điểm hẹn, đồng ý |
 | 48 | `48-train.js` | chung | bài hằng ngày, lịch ôn tập (khoá `daily`, `review`) |
+| 49 | `49-rate.js` | chung | điểm trình độ, bài hợp sức, trang Tiến bộ (khoá `rate`); độ khó từng bài ở `HOOKS.train.levels` |
 | 50 | `50-puzzles.js` | riêng | tab Chiếu hết (cờ vây: Bắt quân) |
 | 60 | `60-openings.js` / `60-lessons.js` | riêng | tab Khai cuộc (cờ vây: Bài học luật) |
 | 70 | `70-settings.js` | chung | sao lưu, nhắc sao lưu (khoá `backup_at`, `keep_later`, chỉ của máy này), quyền riêng tư |

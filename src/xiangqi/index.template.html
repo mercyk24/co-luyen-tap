@@ -37,6 +37,8 @@
       <div class="drills today">
         <button class="drill-t" id="td-daily"><span class="gl sm r">日</span><span class="mt"><b>Bài hằng ngày</b><small class="muted" id="td-daily-s"></small></span></button>
         <button class="drill-t" id="td-review"><span class="gl sm b">習</span><span class="mt"><b>Ôn tập</b><small class="muted" id="td-review-s"></small></span></button>
+        <button class="drill-t" id="td-fit"><span class="gl sm r">力</span><span class="mt"><b>Bài hợp sức</b><small class="muted" id="td-fit-s"></small></span></button>
+        <button class="drill-t" id="td-prog"><span class="gl sm b">進</span><span class="mt"><b>Tiến bộ</b><small class="muted" id="td-prog-s"></small></span></button>
       </div>
       <div class="drills">
         <button class="drill" data-go="puz"><span class="gl sm b">殺</span>Chiếu hết</button>
@@ -157,6 +159,19 @@
     </div>
   </section>
 
+  <section class="view" id="v-prog" hidden>
+    <div class="phead"><button class="btn ic" id="prog-back" aria-label="Về trang chủ">‹</button><h1>Tiến bộ</h1></div>
+    <div class="card prog">
+      <div class="prog-top"><b id="prog-score"></b><span class="muted" id="prog-sub"></span></div>
+      <div class="chips" id="prog-range" role="group" aria-label="Khoảng thời gian"></div>
+      <div id="prog-chart" hidden></div>
+      <p class="muted" id="prog-tip" aria-live="polite"></p>
+      <div class="prog-nums"><div><b id="prog-n"></b><small class="muted">bài tính điểm</small></div><div><b id="prog-ok"></b><small class="muted">tự giải đúng</small></div><div><b id="prog-streak"></b><small class="muted">chuỗi ngày</small></div></div>
+      <button class="btn primary wide" id="prog-fit">Làm bài hợp sức</button>
+      <details class="tip"><summary>Cách tính điểm.</summary><p>Mỗi bài có một độ khó. Tự giải đúng bài mới thì điểm tăng, bài càng khó tăng càng nhiều; đi sai, xem gợi ý hay đáp án thì điểm giảm. Bài làm lại, bài trong chế độ tính giờ và "Lỗi của bạn" không tính. Độ khó chỉ là ước lượng, nên hãy dùng điểm để so với chính mình, không phải hệ số Elo thi đấu.</p></details>
+      <details class="tip" id="prog-table"><summary>Bảng số từng ngày.</summary><table><thead><tr><th>Ngày</th><th>Điểm</th><th>Tự giải đúng</th></tr></thead><tbody id="prog-rows"></tbody></table></details>
+    </div>
+  </section>
   <section class="view" id="v-ana" hidden>
     <h1>Phân tích ván</h1>
     <div id="ana-list-wrap">
