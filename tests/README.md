@@ -2,7 +2,7 @@
 
 | | Kiểm tra đơn vị (`node --test`) | Kiểm tra giao diện (Playwright) |
 |---|---|---|
-| **[DÙNG CHUNG]** | `unit/shared/` – lõi điểm hẹn, mã băm engine | `e2e/shared/` – chơi qua mạng, bảo mật, trang chủ, cập nhật app |
+| **[DÙNG CHUNG]** | `unit/shared/` – lõi điểm hẹn, mã băm engine | `e2e/shared/` – chơi qua mạng, bảo mật, trang chủ, cập nhật app, ôn tập và bài hằng ngày |
 | **[CỜ TƯỚNG]** | `unit/xiangqi/` – luật, lặp thế, dữ liệu | `e2e/xiangqi/` – app cờ tướng |
 | **[CỜ VUA]** | `unit/chess/` – luật (perft), dữ liệu | `e2e/chess/` – app cờ vua |
 | **[CỜ VÂY]** | `unit/go/` – luật, đếm điểm, SGF, bộ giải, máy chơi, bài học, bài bắt quân | `e2e/go/` – app cờ vây |

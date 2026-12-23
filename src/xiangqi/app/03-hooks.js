@@ -65,6 +65,20 @@
         return { id, fen: pos.fen(), side: pos.side === 0 ? 'w' : 'b', best: g.ana.bm[i], accept: g.ana.acc[i], pv, sol, played: pm !== undefined ? pos.notation(pm) : '', loss: g.ana.ls[i], t: g.t, ok: 0 };
       }
     },
+    // ---- Kho bài cho ôn tập và bài hằng ngày (src/shared/app/48-train.js) ----
+    train: {
+      refs() { return PUZZLES.map(p => 'puz:' + p.id).concat(TACTICS.map(p => 'tac:' + p.id)); },
+      // Ba kho dễ, vừa, khó cho bài hằng ngày
+      pools() {
+        const puz = f => PUZZLES.filter(f).map(p => 'puz:' + p.id), tac = f => TACTICS.filter(f).map(p => 'tac:' + p.id);
+        return [puz(p => p.n <= 2), tac(p => p.rating < 1200), puz(p => p.n === 3 || p.n === 4).concat(tac(p => p.rating >= 1200))];
+      },
+      extra() { return Tac.minePool().map(p => 'tac:' + p.id); },   // "Lỗi của bạn" chưa thuộc
+      open(ref) {
+        const id = ref.slice(4);
+        if (ref.indexOf('puz:') === 0) Puz.open(+id); else { Tac.showList(); Tac.open(id); }
+      }
+    },
     // ---- Khởi động (src/shared/app/99-boot.js) ----
     boot: {
       // Cài đặt › Cách ghi nước đi (chữ Hán / tiếng Việt / cả hai)

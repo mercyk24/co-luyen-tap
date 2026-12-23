@@ -11,7 +11,7 @@
     store: 'xc_',
     netPrefix: 'xcvn-',
     keys: ['ai_side', 'ana_mode', 'games', 'mine', 'net_side', 'net_watch', 'op_stats', 'play_clock', 'play_level', 'play_mode',
-      'play_open', 'play_user', 'play_warn', 'puz_done', 'puz_filter', 'tab', 'tac_band', 'tac_best', 'tac_done', 'tac_hist', 'board_flip', 'autoq'],
+      'play_open', 'play_user', 'play_warn', 'puz_done', 'review', 'daily', 'puz_filter', 'tab', 'tac_band', 'tac_best', 'tac_done', 'tac_hist', 'board_flip', 'autoq'],
     fsf: {
       dir: '../engine/', nnue: null, variant: 'chess',
       fen(f) { return f; },          // cờ vua: FEN đầy đủ (quyền nhập thành, bắt tốt qua đường) gửi nguyên cho engine

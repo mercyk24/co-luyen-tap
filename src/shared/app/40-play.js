@@ -109,6 +109,7 @@
       this.setMode(m);
     },
     drawHome() {
+      Train.render();
       const has = this.hasGame(), r = $('#home-resume');
       r.hidden = !has; if (!has) return;
       let t = '', sub = '';

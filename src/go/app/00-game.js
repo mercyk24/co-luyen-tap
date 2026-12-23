@@ -13,5 +13,5 @@
     netPrefix: 'xgvn-',
     puzName: 'bắt quân',   // tên bài tập trong lời tóm tắt sao lưu (cờ tướng, cờ vua: "chiếu hết")
     keys: ['ai_side', 'games', 'net_side', 'net_watch', 'play_clock', 'play_level', 'play_mode', 'play_user', 'play_warn',
-      'puz_done', 'puz_filter', 'les_done', 'tab', 'go_size', 'go_var', 'go_confirm']
+      'puz_done', 'review', 'daily', 'puz_filter', 'les_done', 'tab', 'go_size', 'go_var', 'go_confirm']
   };

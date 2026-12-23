@@ -63,6 +63,7 @@
     try { localStorage.setItem('cl_last', GAME.id); } catch (e) { /* bỏ qua */ }   // để trang chủ đánh dấu loại cờ chơi gần nhất
     Engine.init();
     Play.init();
+    Train.init();
     HOOKS.boot.init();       // các tab riêng của từng loại cờ (bài tập, khai cuộc, phân tích / xem lại ván…)
     HOOKS.boot.settings();   // tuỳ chọn riêng của từng loại cờ trong Cài đặt
     Backup.init();
@@ -102,5 +103,5 @@
   }
   // Đối tượng cho kiểm tra tự động: window.__xq (cờ tướng) / window.__xc (cờ vua) / window.__xv (cờ vây).
   // Phần chung ở đây; các module riêng (Puz, Tac, Op, Ana…) do HOOKS.boot.expose() thêm vào.
-  window[GAME.debug] = Object.assign({ Play, Store, Engine, Board, Backup, Privacy, Consent, Report, ErrLog, Nav, Net, showTab, version: APP_VERSION }, HOOKS.boot.expose());
+  window[GAME.debug] = Object.assign({ Play, Store, Engine, Board, Backup, Privacy, Consent, Report, ErrLog, Nav, Net, Train, showTab, version: APP_VERSION }, HOOKS.boot.expose());
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

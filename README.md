@@ -20,6 +20,8 @@ Ba loại cờ dùng chung một khung:
 
 Mỗi loại cờ có luật, tiến độ, ván đã lưu, cài đặt và phòng chơi qua mạng riêng, không lẫn sang nhau.
 
+Cả ba loại cờ đều có **bài hằng ngày** (ba bài dễ, vừa, khó, đếm chuỗi ngày liên tiếp) và **ôn tập theo lịch**: bài làm sai tự quay lại sau 1, 3 và 7 ngày.
+
 ## Cờ Tướng
 
 | Đấu máy | Phân tích ván | Khai cuộc | Chiến thuật |
@@ -28,7 +30,7 @@ Mỗi loại cờ có luật, tiến độ, ván đã lưu, cài đặt và phò
 
 - **Đấu máy 6 cấp**: cấp 1–5 dùng engine tự viết; cấp 6 (Cao thủ) dùng Fairy-Stockfish với mạng NNUE cờ tướng. Máy mở đầu theo sách khai cuộc do Pikafish sinh nên mỗi ván một khác.
 - **Phân tích ván**: engine duyệt lại từng nước, đánh dấu nước chưa chính xác / sai lầm / sai lầm nặng, chỉ nước đúng và đường đi dự kiến, có biểu đồ thế cờ. Ba mức: Nhanh, Kỹ, Rất kỹ.
-- **Lỗi của bạn**: những thế bạn đi sai nặng tự thành bài tập; đúng 2 lần liên tiếp thì coi là đã thuộc.
+- **Lỗi của bạn**: những thế bạn đi sai nặng tự thành bài tập, ôn lại theo lịch cho tới khi thuộc.
 - **Chiến thuật** theo hạng (700–1400+), chế độ 3 phút, 5 phút và sinh tồn; **chiếu hết** liên tục có lời giải kiểm chứng.
 - **Khai cuộc** (người học cầm Đen): Bình phong mã đối Pháo đầu có giải thích chi tiết, cùng 63 biến do Pikafish chọn cho 7 cách mở đầu phổ biến của Đỏ.
 - **Luật chiếu dai, đuổi dai**; ghi nước bằng tiếng Việt (Mã 8 tiến 7), đổi được sang chữ Hán.

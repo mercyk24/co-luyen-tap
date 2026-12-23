@@ -164,6 +164,14 @@
         }
       }
     },
+    // ---- Kho bài cho ôn tập và bài hằng ngày (src/shared/app/48-train.js) ----
+    train: {
+      refs() { return PUZZLES.map(p => 'puz:' + p.id); },
+      // Ba kho dễ, vừa, khó cho bài hằng ngày
+      pools() { return [p => p.n === 1, p => p.n === 2, p => p.n >= 3].map(f => PUZZLES.filter(f).map(p => 'puz:' + p.id)); },
+      extra() { return []; },   // cờ vây không có "Lỗi của bạn"
+      open(ref) { Puz.open(+ref.slice(4)); }
+    },
     // ---- Khởi động (src/shared/app/99-boot.js) ----
     boot: {
       // Cài đặt › Bấm hai lần để đặt quân

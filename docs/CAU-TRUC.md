@@ -90,6 +90,7 @@ Thứ tự ghép theo số đầu tên tệp, xen kẽ giữa hai thư mục:
 | 41 | `41-play-ai.js` | riêng | đấu với máy |
 | 42 | `42-play-net.js` | chung | màn chơi qua mạng |
 | 45 | `45-net.js` | chung | kết nối WebRTC, điểm hẹn, đồng ý |
+| 48 | `48-train.js` | chung | bài hằng ngày, lịch ôn tập (khoá `daily`, `review`) |
 | 50 | `50-puzzles.js` | riêng | tab Chiếu hết (cờ vây: Bắt quân) |
 | 60 | `60-openings.js` / `60-lessons.js` | riêng | tab Khai cuộc (cờ vây: Bài học luật) |
 | 70 | `70-settings.js` | chung | sao lưu, quyền riêng tư |
@@ -141,6 +142,7 @@ bỏ lượt là -1). Đối tượng `Pos` của mọi lõi có chung các hàm
 | | `startFen(play)` *(tuỳ chọn)* | (không có) | (không có) | bàn trống theo cỡ bàn / kiểu chơi đã chọn, gọi ở mỗi ván mới |
 | | `blockedKind(play, m)` | máy tránh nước bị chặn | (không có) | (không có) |
 | `ana` | `AN`, `mineItem`, `init`, `engineSize`, `unitNote`, `firstClass` | ngưỡng điểm, bài "Lỗi của bạn"… | như cờ tướng, thang phần trăm Tốt | (không có: không ghép `80-analysis.js`) |
+| `train` | `refs`, `pools`, `extra`, `open(ref)` | kho Chiếu hết + Chiến thuật, "Lỗi của bạn" | như cờ tướng | kho Bắt quân, không có "Lỗi của bạn" |
 | `boot` | `settings()` | Cài đặt › cách ghi nước | Cài đặt › luôn phong Hậu | Cài đặt › bấm hai lần để đặt quân |
 | | `init()` | `Puz`, `Tac`, `Op`, `Ana` | như cờ tướng | `Les`, `Puz`, `Ana` |
 | | `onTab(name)` | vẽ lại danh sách Chiến thuật / Phân tích khi mở tab | như cờ tướng | vẽ lại Bài học / Ván đã lưu |

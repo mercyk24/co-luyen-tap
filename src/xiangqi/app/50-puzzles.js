@@ -31,11 +31,14 @@
       const p = PUZZLES.find(x => x.id === id); this.cur = p;
       this.ctx = { pos: XQ.Pos.fromFen(p.fen), sel: -1, targets: [] };
       this.remaining = p.n; this.busy = false; this.solved = false; this.hintStage = 0; this.errors = 0; this.hint = null; this.last = null; this.notes = [];
+      Train.begin();
       this.board.setFlip(p.side === 1);
       $('#puz-list-wrap').hidden = true; $('#puz-play').hidden = false;
       this.draw();
     },
+    ref() { return 'puz:' + this.cur.id; },
     next() {
+      if (Train.next(this.ref())) return;
       const list = PUZZLES.filter(p => !this.filter || p.n === this.filter);
       const i = list.findIndex(p => p.id === this.cur.id);
       const nx = list.slice(i + 1).find(p => !this.done[p.id]) || list[(i + 1) % list.length];
@@ -51,7 +54,7 @@
       const pos = this.ctx.pos;
       const good = XQ.mateFirstMoves(pos, this.remaining);
       if (good.indexOf(m) < 0) {
-        this.errors++;
+        this.errors++; Train.miss(this.ref());
         toast('Chưa đúng. Hãy tìm chuỗi nước chiếu dẫn tới chiếu hết trong ' + this.remaining + ' nước.', 'warn');
         return;
       }
@@ -70,6 +73,7 @@
       this.solved = true;
       if (!this.done[this.cur.id]) { this.done[this.cur.id] = 1; Store.set('puz_done', this.done); }
       toast(this.errors ? 'Chiếu hết! (sai ' + this.errors + ' lần)' : 'Chiếu hết! Giải đúng ngay lần đầu.', 'ok');
+      Train.solved(this.ref());
       this.draw();
     },
     showHint() {
@@ -77,13 +81,14 @@
       const good = XQ.mateFirstMoves(this.ctx.pos, this.remaining);
       if (!good.length) return;
       const m = good[0];
+      Train.miss(this.ref());
       if (this.hintStage === 0) { this.hint = [m >> 7, null]; this.hintStage = 1; toast('Gợi ý: hãy dùng quân được đánh dấu.'); }
       else { this.hint = [m >> 7, m & 127]; this.hintStage = 2; const n = this.ctx.pos.notation(m); toast('Nước đi: ' + n); }
       this.draw();
     },
     playSolution() {
       if (this.busy || this.solved) return;
-      this.errors++;
+      this.errors++; Train.miss(this.ref());
       this.busy = true; const g = this.gen;
       const step = () => {
         if (g !== this.gen) return;
@@ -107,7 +112,7 @@
       this.board.render({ pos: c.pos, last: this.last, sel: c.sel, targets: c.targets, hint: this.hint });
       $('#puz-title').innerHTML = '<b>Bài ' + p.id + '</b> · ' + (p.side === 0 ? 'Đỏ' : 'Đen') + ' đi, chiếu hết trong ' + p.n + ' nước';
       let st;
-      if (this.solved) st = '<b class="okt">Hoàn thành!</b> ' + (this.notes.length ? esc(ndt(this.notes.join(' → '))) : '');
+      if (this.solved) st = '<b class="okt">Hoàn thành!</b> ' + (this.notes.length ? esc(ndt(this.notes.join(' → '))) : '') + Train.noteHtml(this.ref());
       else st = 'Còn <b>' + this.remaining + '</b> nước chiếu. ' + (this.busy ? 'Đối phương đang đỡ…' : 'Đến lượt bạn.');
       $('#puz-status').innerHTML = st;
       $('#puz-next').hidden = !this.solved;

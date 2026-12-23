@@ -18,6 +18,7 @@
       $('#puz-next').onclick = () => this.next();
       this.renderList();
     },
+    ref() { return 'puz:' + this.cur.id; },
     shown() { return this.list.filter(this.FILTERS[this.filter] ? this.FILTERS[this.filter][1] : () => true); },
     renderList() {
       $('#puz-list-wrap').hidden = false; $('#puz-play').hidden = true;
@@ -29,6 +30,7 @@
     },
     open(id) {
       const p = this.list.find(x => x.id === id); if (!p) return;
+      Train.begin();
       this.gen++; this.cur = p; this.pos = GO.Pos.fromFen(p.fen); this.left = p.n; this.solved = false; this.viewed = false; this.busy = false; this.hint = null; this.last = null;
       $('#puz-list-wrap').hidden = true; $('#puz-play').hidden = false; $('#puz-next').hidden = true;
       $('#puz-title').textContent = 'Bài ' + p.id + ' · ' + GAME.sides[this.pos.side] + ' đi · bắt trong ' + p.n + ' nước';
@@ -47,7 +49,7 @@
       const pos = this.pos, m = p + 1;
       if (!pos.isLegal(m)) return;
       const ok = this.goodMoves().includes(m);
-      if (!ok) { this.status('Chưa đúng: đặt ở ' + pos.notation(m) + ' thì đối phương vẫn thoát. Thử chỗ khác.', 'bad'); return; }
+      if (!ok) { Train.miss(this.ref()); this.status('Chưa đúng: đặt ở ' + pos.notation(m) + ' thì đối phương vẫn thoát. Thử chỗ khác.', 'bad'); return; }
       this.play(m);
     },
     // Đi nước tấn công m rồi để máy đỡ
@@ -68,18 +70,21 @@
     win() {
       this.solved = true;
       if (!this.viewed && !this.done.has(this.cur.id)) { this.done.add(this.cur.id); Store.set('puz_done', Array.from(this.done)); }
-      this.status(this.viewed ? 'Đáp án: nhóm quân đã bị bắt. Bấm Làm lại để tự giải.' : 'Bắt được rồi! Bạn đã giải xong bài ' + this.cur.id + '.', 'ok');
+      if (!this.viewed) Train.solved(this.ref());
+      const nt = Train.note(this.ref());
+      this.status(this.viewed ? 'Đáp án: nhóm quân đã bị bắt. Bấm Làm lại để tự giải.' : 'Bắt được rồi! Bạn đã giải xong bài ' + this.cur.id + '.' + (nt ? ' ' + nt : ''), 'ok');
       $('#puz-next').hidden = false; this.draw();
     },
     showHint() {
       if (!this.cur || this.solved || this.busy) return;
       const g = this.goodMoves();
       if (!g.length) { this.status('Thế này không còn bắt được, hãy bấm Làm lại.', 'bad'); return; }
+      Train.miss(this.ref());
       this.hint = [g[0] - 1, g[0] - 1]; this.status('Gợi ý: thử ' + this.pos.notation(g[0]) + '.'); this.draw();
     },
     showSolution() {
       if (!this.cur || this.solved) return;
-      this.open(this.cur.id); this.viewed = true;
+      this.open(this.cur.id); this.viewed = true; Train.miss(this.ref());
       const g0 = this.gen, step = () => {
         if (g0 !== this.gen || this.solved) return;
         if (this.busy) { setTimeout(step, 200); return; }
@@ -90,6 +95,7 @@
       setTimeout(step, 400);
     },
     next() {
+      if (Train.next(this.ref())) return;
       const L = this.shown(), i = L.findIndex(p => p.id === this.cur.id);
       const nx = L.slice(i + 1).find(p => !this.done.has(p.id)) || L[i + 1];
       if (nx) this.open(nx.id); else { this.cur = null; this.renderList(); }

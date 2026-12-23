@@ -2,6 +2,19 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); số phiên bản theo [Semantic Versioning](https://semver.org/lang/vi/).
 
+## [2.5.0] – 2026-12-23
+
+### Thêm
+- **Ôn tập theo lịch** (Cờ Tướng, Cờ Vua, Cờ Vây): bài làm sai, phải xem gợi ý hoặc đáp án tự quay lại sau 1 ngày; mỗi lần tới hạn tự giải đúng ngay thì hẹn tiếp 3 rồi 7 ngày, đúng cả ba lần là thuộc. Nút Ôn tập trên trang chủ cho biết có bao nhiêu bài đến hạn, mỗi lượt tối đa 20 bài.
+- **Bài hằng ngày**: mỗi ngày ba bài dễ, vừa, khó, ai mở app hôm đó cũng gặp cùng ba bài; đếm chuỗi ngày liên tiếp.
+- Lịch ôn và chuỗi ngày nằm trong tệp sao lưu (kiểm tra dạng dữ liệu khi khôi phục).
+
+### Thay đổi
+- "Lỗi của bạn" dùng chung lịch ôn: các thế đến hạn đứng trước, thuộc sau ba lần ôn cách ngày (trước đây đúng 2 lần liền, kể cả ngay trong một buổi). Thế đã thuộc từ trước vẫn giữ là đã thuộc.
+
+### Sửa
+- Chiến thuật (Cờ Tướng, Cờ Vua): xong một lượt 3 phút / 5 phút / sinh tồn, quay về danh sách rồi mở một bài lẻ thì bàn cờ không bấm được.
+
 ## [2.4.2] – 2026-12-23
 
 ### Thêm
