@@ -44,7 +44,7 @@
       $('#ana-list').innerHTML = G.length ? G.map(g => {
         const n = this.sizeOf(g), who = g.imported ? 'nhập từ SGF' + (g.pb || g.pw ? ' · ' + esc((g.pb || '?') + ' – ' + (g.pw || '?')) : '') : g.pvp ? 'hai người chơi' : (g.net ? 'qua mạng · ' : '') + 'bạn cầm ' + SIDE[g.user];
         return '<button class="pz" data-id="' + esc(g.id) + '"><span class="pz-n">' + new Date(g.t).toLocaleString('vi-VN', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' · ' + n + '×' + n + ' · ' + who + '</span><span class="pz-s">' + g.moves.length + ' nước · ' + (g.pvp || g.net || g.imported ? '' : 'cấp ' + g.level + ' · ') + esc(g.res || 'chưa kết thúc') + '</span></button>';
-      }).join('') : '<p class="muted">Chưa có ván nào. Chơi một ván từ Trang chủ (mỗi bên từ 5 nước trở lên) hoặc nhập một tệp SGF ở dưới.</p>';
+      }).join('') : '<p class="muted">Chưa có ván nào (cần mỗi bên từ 5 nước).</p>';
       $$('#ana-list .pz').forEach(b => b.onclick = () => this.open(b.dataset.id));
     },
     // Từ thẻ kết quả ván vừa chơi

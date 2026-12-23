@@ -58,6 +58,6 @@ onmessage = function (e) { let res; try { res = chHandle(S, e.data); } catch (er
     3: { name: '3 – Trung bình', opts: { maxDepth: 3, timeMs: 800, noise: 30 } },
     4: { name: '4 – Khá', opts: { maxDepth: 6, timeMs: 1500 } },
     5: { name: '5 – Mạnh', opts: { maxDepth: 12, timeMs: 3000 } },
-    6: { name: '6 – Cao thủ (engine Fairy-Stockfish)', fsf: { ms: 1500 }, opts: { maxDepth: 12, timeMs: 3000 } }
+    6: { name: '6 – Cao thủ (Fairy-Stockfish)', fsf: { ms: 1500 }, opts: { maxDepth: 12, timeMs: 3000 } }
   };
 

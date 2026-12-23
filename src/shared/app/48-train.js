@@ -131,7 +131,7 @@
       const D = this.daily(), refs = this.dailyRefs(D.day), n = refs.filter(r => D.done.includes(r)).length, st = this.streak(D.days);
       $('#td-daily-s').textContent = (n >= refs.length ? 'Đã xong hôm nay' : 'Xong ' + n + '/' + refs.length + ' bài') + (st ? ' · chuỗi ' + st + ' ngày' : '');
       const due = this.due().length, all = Object.keys(this.review()).filter(r => this.exists(r)).length;
-      $('#td-review-s').textContent = due ? due + ' bài đến hạn' : all ? 'Chưa đến hạn · ' + all + ' bài đang chờ' : 'Chưa có bài cần ôn';
+      $('#td-review-s').textContent = due ? due + ' bài đến hạn' : all ? all + ' bài đang chờ' : 'Chưa có bài nào';
       $('#td-daily').classList.toggle('ok', n >= refs.length); $('#td-review').classList.toggle('hot', due > 0);
     }
   };

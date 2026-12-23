@@ -29,7 +29,7 @@
         <div class="row"><button class="btn primary" id="home-resume-go">Tiếp tục</button><button class="btn" id="home-resume-drop">Bỏ ván</button></div>
       </div>
       <div class="modes" id="play-mode">
-        <button class="mode" data-m="ai"><span class="gl gs b">機</span><span class="mt"><b>Đấu với máy</b><small>Bàn 9×9, 13×13, 19×19 · 6 cấp độ (có KataGo) · có kiểu cờ bắt quân</small></span><span class="go">›</span></button>
+        <button class="mode" data-m="ai"><span class="gl gs b">機</span><span class="mt"><b>Đấu với máy</b><small>9×9, 13×13, 19×19 · 6 cấp độ</small></span><span class="go">›</span></button>
         <button class="mode" data-m="pvp"><span class="gl gs w">對</span><span class="mt"><b>Hai người một máy</b><small>Ngồi đối diện, chung một màn hình</small></span><span class="go">›</span></button>
         <button class="mode" data-m="net"><span class="gl gs b">網</span><span class="mt"><b>Chơi qua mạng</b><small>Tạo phòng, gửi mã cho bạn bè</small></span><span class="go">›</span></button>
       </div>
@@ -51,14 +51,14 @@
       <div class="lbl">Cỡ bàn</div>
       <div class="chips go-size" id="ai-size"></div>
       <div class="lbl">Kiểu chơi</div>
-      <div class="chips" id="ai-var"><button class="chip" data-v="area">Ván đầy đủ <small>đếm điểm</small></button><button class="chip" data-v="cg">Cờ bắt quân <small>ăn trước là thắng</small></button></div>
+      <div class="chips" id="ai-var"><button class="chip" data-v="area">Ván đầy đủ</button><button class="chip" data-v="cg">Cờ bắt quân <small>ăn trước là thắng</small></button></div>
       <div class="lbl">Cấp độ của máy</div>
       <div class="lvls" id="ai-levels"></div>
-      <p class="muted">Cấp 1–2: máy thử hàng nghìn ván ngẫu nhiên mỗi nước (Monte-Carlo), hợp với người mới. Cấp 3–6: máy KataGo dùng mạng nơ-ron, từ mức khá tới cao thủ nghiệp dư; lần đầu chọn sẽ tải khoảng 7 MB rồi dùng được cả khi không có mạng.</p>
+      <details class="tip"><summary>Cấp 3–6 tải 7 MB lần đầu.</summary><p>Cấp 1–2: máy thử hàng nghìn ván ngẫu nhiên mỗi nước (Monte-Carlo), hợp với người mới. Cấp 3–6: máy KataGo dùng mạng nơ-ron, từ mức khá tới cao thủ nghiệp dư; tải xong dùng được cả khi không có mạng. Cấp 3 đi theo cảm giác nên thỉnh thoảng sai; cấp 4 đi nước đầu tiên nghĩ ra; cấp 5 và 6 đọc trước khoảng 2 và 6 giây.</p></details>
       <button class="btn primary wide" id="ai-start">Bắt đầu</button>
     </div>
     <div class="card setup" id="pvp-setup" hidden>
-      <p class="muted">Đặt máy nằm giữa hai người: Đen ngồi phía dưới, Trắng ngồi phía trên. Chọn cỡ bàn rồi chọn thời gian để bắt đầu ngay.</p>
+      <p class="muted">Đen ngồi dưới, Trắng ngồi trên. Chọn cỡ bàn, rồi chọn giờ để chơi.</p>
       <div class="chips go-size" id="pvp-size"></div>
       <div class="tgrid" id="pvp-times"></div>
     </div>
@@ -77,7 +77,7 @@
         <button class="btn wide" id="net-consent-policy">Đọc chính sách quyền riêng tư</button>
       </div>
       <div id="net-home">
-        <p class="muted">Hai máy nối thẳng với nhau qua Internet, không cần tài khoản. Một người tạo phòng rồi gửi mã (hoặc link) cho người kia.</p>
+        <details class="tip"><summary>Tạo phòng rồi gửi mã cho bạn bè.</summary><p>Hai máy nối thẳng với nhau qua Internet, không cần tài khoản. Một người tạo phòng rồi gửi mã (hoặc link) cho người kia.</p></details>
         <p class="neterr" id="net-err" hidden></p>
         <div class="card watchask" id="net-watch-ask" hidden>
           <p><b>Bạn có muốn vào xem trận đấu không?</b></p>
@@ -157,11 +157,11 @@
   <section class="view" id="v-ana" hidden>
     <h1>Ván đã lưu</h1>
     <div id="ana-list-wrap">
-      <p class="muted">20 ván gần nhất (mỗi bên từ 5 nước trở lên) được lưu trên máy này. Mở ván để xem lại từng nước, ước lượng điểm, hoặc xuất ra tệp SGF để mở bằng phần mềm cờ vây khác.</p>
+      <details class="tip"><summary>Lưu 20 ván gần nhất trên máy này.</summary><p>Ván được lưu khi mỗi bên đi từ 5 nước trở lên. Mở ván để xem lại từng nước, ước lượng điểm, hoặc xuất ra tệp SGF để mở bằng phần mềm cờ vây khác.</p></details>
       <div class="grid" id="ana-list"></div>
       <h2 class="h2">Nhập ván từ SGF</h2>
       <div class="card">
-        <p class="muted">SGF là định dạng ghi ván chung của mọi phần mềm và trang cờ vây. Chỉ đọc nhánh chính, bàn 5×5 tới 19×19.</p>
+        <details class="tip"><summary>SGF: tệp ghi ván cờ vây.</summary><p>SGF là định dạng ghi ván chung của mọi phần mềm và trang cờ vây. Chỉ đọc nhánh chính, bàn 5×5 tới 19×19.</p></details>
         <button class="btn wide" id="ana-imp-file">Chọn tệp .sgf</button>
         <input type="file" id="ana-file" accept=".sgf,application/x-go-sgf,text/plain" hidden>
         <textarea id="ana-paste" rows="4" spellcheck="false" placeholder="Hoặc dán nội dung SGF vào đây, ví dụ (;SZ[9];B[ee];W[cc])" aria-label="Nội dung SGF"></textarea>
@@ -192,7 +192,7 @@
   <section class="view" id="v-puz" hidden>
     <h1>Bắt quân</h1>
     <div id="puz-list-wrap">
-      <p class="muted">Bắt nhóm quân có dấu chấm đỏ trong số nước cho trước: ăn ngay, "atari" đúng hướng, thang, lưới… Bài do app tự sinh và được bộ giải của app kiểm tra; máy luôn chạy cho đối phương theo cách cầm cự lâu nhất.</p>
+      <details class="tip"><summary>Bắt nhóm quân có chấm đỏ.</summary><p>Bắt trong số nước cho trước: ăn ngay, "atari" đúng hướng, thang, lưới… Bài do app tự sinh và được bộ giải của app kiểm tra; máy luôn chạy cho đối phương theo cách cầm cự lâu nhất.</p></details>
       <div class="chips" id="puz-filter"></div>
       <p class="muted" id="puz-stats"></p>
       <div class="grid" id="puz-list"></div>
@@ -214,7 +214,7 @@
   <section class="view" id="v-les" hidden>
     <h1>Bài học luật</h1>
     <div id="les-list-wrap">
-      <p class="muted">Học luật cờ vây từ đầu qua từng bước có bàn cờ: khí, ăn quân, chạy thoát, chỗ cấm đặt quân, kiếp, hai mắt, thang, lưới và cách đếm điểm. Mỗi bài vài phút.</p>
+      <details class="tip"><summary>Học từ đầu, mỗi bài vài phút.</summary><p>Mỗi bước có bàn cờ để làm thử: khí, ăn quân, chạy thoát, chỗ cấm đặt quân, kiếp, hai mắt, thang, lưới và cách đếm điểm.</p></details>
       <div class="grid" id="les-list"></div>
     </div>
     <div id="les-play" hidden>

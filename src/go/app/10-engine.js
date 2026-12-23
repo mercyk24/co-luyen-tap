@@ -47,9 +47,9 @@ onmessage = function (e) { let res; try { res = goHandle(S, e.data); } catch (er
   // tạm dùng máy Monte-Carlo mạnh nhất (fallback).
   const LEVELS = {
     1: { name: '1 – Tập sự (mới học luật)', opts: { playouts: 150, timeMs: 800, noise: 0.6 } },
-    2: { name: '2 – Sơ cấp', opts: { playouts: 1500, timeMs: 2000, noise: 0.15 } },
-    3: { name: '3 – Trung bình (KataGo, đi theo cảm giác)', kata: { visits: 1, temp: 1 }, opts: { playouts: 5000, timeMs: 3000 } },
-    4: { name: '4 – Khá (KataGo, nước đầu tiên nghĩ ra)', kata: { visits: 1 }, opts: { playouts: 5000, timeMs: 3000 } },
-    5: { name: '5 – Mạnh (KataGo, đọc khoảng 2 giây)', kata: { visits: 200, timeMs: 2000 }, opts: { playouts: 8000, timeMs: 4000 } },
-    6: { name: '6 – Cao thủ (KataGo, đọc khoảng 6 giây)', kata: { visits: 1000, timeMs: 6000 }, opts: { playouts: 15000, timeMs: 8000 } }
+    2: { name: '2 – Sơ cấp (biết luật)', opts: { playouts: 1500, timeMs: 2000, noise: 0.15 } },
+    3: { name: '3 – Trung bình (KataGo, dễ)', kata: { visits: 1, temp: 1 }, opts: { playouts: 5000, timeMs: 3000 } },
+    4: { name: '4 – Khá (KataGo, đi nhanh)', kata: { visits: 1 }, opts: { playouts: 5000, timeMs: 3000 } },
+    5: { name: '5 – Mạnh (KataGo, 2 giây)', kata: { visits: 200, timeMs: 2000 }, opts: { playouts: 8000, timeMs: 4000 } },
+    6: { name: '6 – Cao thủ (KataGo, 6 giây)', kata: { visits: 1000, timeMs: 6000 }, opts: { playouts: 15000, timeMs: 8000 } }
   };

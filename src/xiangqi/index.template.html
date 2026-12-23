@@ -62,7 +62,7 @@
       <button class="btn primary wide" id="ai-start">Bắt đầu</button>
     </div>
     <div class="card setup" id="pvp-setup" hidden>
-      <p class="muted">Đặt máy nằm giữa hai người: Đỏ ngồi phía dưới, Đen ngồi phía trên (quân Đen quay về phía Đen). Chọn thời gian để bắt đầu ngay.</p>
+      <p class="muted">Đỏ ngồi dưới, Đen ngồi trên. Chọn giờ để chơi.</p>
       <div class="tgrid" id="pvp-times"></div>
     </div>
     <div class="card setup" id="net-setup" hidden>
@@ -80,7 +80,7 @@
         <button class="btn wide" id="net-consent-policy">Đọc chính sách quyền riêng tư</button>
       </div>
       <div id="net-home">
-        <p class="muted">Hai máy nối thẳng với nhau qua Internet, không cần tài khoản. Một người tạo phòng rồi gửi mã (hoặc link) cho người kia.</p>
+        <details class="tip"><summary>Tạo phòng rồi gửi mã cho bạn bè.</summary><p>Hai máy nối thẳng với nhau qua Internet, không cần tài khoản. Một người tạo phòng rồi gửi mã (hoặc link) cho người kia.</p></details>
         <p class="neterr" id="net-err" hidden></p>
         <div class="card watchask" id="net-watch-ask" hidden>
           <p><b>Bạn có muốn vào xem trận đấu không?</b></p>
@@ -154,7 +154,7 @@
   <section class="view" id="v-ana" hidden>
     <h1>Phân tích ván</h1>
     <div id="ana-list-wrap">
-      <p class="muted">Engine mạnh duyệt lại từng nước trong ván bạn đã chơi, chỉ ra nước nào làm bạn mất lợi thế và nước đúng là gì. Các thế bạn đi sai nặng sẽ tự thành bài tập ở tab Chiến thuật (mục "Lỗi của bạn").</p>
+      <details class="tip"><summary>Xem lại từng nước, tìm chỗ đi sai.</summary><p>Engine mạnh duyệt lại từng nước trong ván bạn đã chơi, chỉ ra nước nào làm bạn mất lợi thế và nước đúng là gì. Các thế bạn đi sai nặng sẽ tự thành bài tập ở tab Chiến thuật (mục "Lỗi của bạn").</p></details>
       <div class="grid" id="ana-list"></div>
       <div class="row"><button class="btn" id="ana-toplay">‹ Về trang chủ</button></div>
     </div>
@@ -183,7 +183,7 @@
   <section class="view" id="v-puz" hidden>
     <h1>Luyện chiếu hết</h1>
     <div id="puz-list-wrap">
-      <p class="muted">Chiếu hết bằng chuỗi nước chiếu liên tiếp (連將殺). Mỗi bài đều được máy kiểm chứng: đúng số nước tối thiểu, chỉ có một nước đầu tiên đúng.</p>
+      <details class="tip"><summary>Chiếu liên tiếp tới khi hết cờ.</summary><p>Chiếu hết bằng chuỗi nước chiếu liên tiếp (連將殺). Mỗi bài đều được máy kiểm chứng: đúng số nước tối thiểu, chỉ có một nước đầu tiên đúng.</p></details>
       <div id="puz-list"></div>
     </div>
     <div id="puz-play" hidden>
@@ -203,7 +203,7 @@
   <section class="view" id="v-tac" hidden>
     <h1>Chiến thuật</h1>
     <div id="tac-list-wrap">
-      <p class="muted">Bài tập tìm nước mạnh nhất (bắt quân, giành lợi thế). Mỗi bài do Pikafish kiểm tra: chỉ có một nước thắng thế, nước thứ hai không thắng.</p>
+      <details class="tip"><summary>Tìm nước mạnh nhất.</summary><p>Bắt quân hoặc giành lợi thế. Mỗi bài do Pikafish kiểm tra: chỉ có một nước thắng thế, nước thứ hai không thắng.</p></details>
       <div id="tac-stats" class="muted"></div>
       <div id="tac-mine" style="margin:8px 0"></div>
       <div class="chips" id="tac-bands"></div>
@@ -231,7 +231,7 @@
   <section class="view" id="v-op" hidden>
     <h1>Khai cuộc</h1>
     <div id="op-list-wrap">
-      <p class="muted">Bạn cầm Đen. Chọn một nhóm để xem từng biến hoặc tập đáp lại. Nhóm đầu có giải thích chi tiết bằng tiếng Việt; các nhóm còn lại do Pikafish chọn nước tốt nhất, kèm đánh giá từng thế. Mục "Tập ngẫu nhiên" giúp bạn gặp nhiều khai cuộc khác nhau thay vì lặp một đường.</p>
+      <details class="tip"><summary>Bạn cầm Đen, chọn một nhóm.</summary><p>Mỗi nhóm có các biến để xem từng nước hoặc tập đáp lại. Nhóm đầu có giải thích chi tiết bằng tiếng Việt; các nhóm còn lại do Pikafish chọn nước tốt nhất, kèm đánh giá từng thế. Mục "Tập ngẫu nhiên" giúp bạn gặp nhiều khai cuộc khác nhau thay vì lặp một đường.</p></details>
       <div id="op-list"></div>
     </div>
     <div id="op-play" hidden>

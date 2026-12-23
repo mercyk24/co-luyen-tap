@@ -2,6 +2,15 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); số phiên bản theo [Semantic Versioning](https://semver.org/lang/vi/).
 
+## [2.5.1] – 2026-12-23
+
+### Thay đổi
+- Gọn chữ trên điện thoại ở cả ba loại cờ: chú thích dài đầu mỗi mục rút còn một dòng, bấm "Chi tiết" để đọc phần đầy đủ; mô tả cấp độ của máy, nút trên trang chủ và các dòng báo trống ngắn lại.
+- Nút Bắt đầu ở màn hình Đấu với máy luôn hiện phía trên thanh tab, không phải cuộn xuống tìm.
+
+### Sửa
+- Dòng "Chưa có ván nào" không còn bị bó vào nửa màn hình.
+
 ## [2.5.0] – 2026-12-23
 
 ### Thêm

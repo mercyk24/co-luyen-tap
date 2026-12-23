@@ -57,6 +57,6 @@ onmessage = function (e) { let res; try { res = xqHandle(S, e.data); } catch (er
     3: { name: '3 – Trung bình', opts: { maxDepth: 3, timeMs: 800, noise: 25 } },
     4: { name: '4 – Khá', opts: { maxDepth: 6, timeMs: 1500 } },
     5: { name: '5 – Mạnh', opts: { maxDepth: 9, timeMs: 4000 } },
-    6: { name: '6 – Cao thủ (engine NNUE, tải 13 MB lần đầu)', fsf: { ms: 1500 }, opts: { maxDepth: 9, timeMs: 4000 } }
+    6: { name: '6 – Cao thủ (tải 13 MB lần đầu)', fsf: { ms: 1500 }, opts: { maxDepth: 9, timeMs: 4000 } }
   };
 

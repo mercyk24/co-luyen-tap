@@ -57,7 +57,7 @@ for (const [dir, dbg, store] of APPS) {
 
   test(dir + ': bài làm sai quay lại sau 1, 3, 7 ngày rồi được coi là thuộc', async ({ page }) => {
     const errors = await open(page, dir, dbg);
-    await expect(page.locator('#td-review-s')).toHaveText('Chưa có bài cần ôn');
+    await expect(page.locator('#td-review-s')).toHaveText('Chưa có bài nào');
     // Xem gợi ý rồi mới giải: vào lịch ôn, hẹn ngày mai; làm lại đúng ngay trong ngày thì lịch không đổi
     const ref = await page.evaluate(d => { const A = window[d]; A.showTab('puz'); A.Puz.open(PUZZLES[0].id); return A.Puz.ref(); }, dbg);
     await page.click('#puz-hint');
@@ -69,7 +69,7 @@ for (const [dir, dbg, store] of APPS) {
     expect(await entry()).toEqual([0, 1]);
     for (const [wait, want] of [[1, [1, 3]], [3, [2, 7]], [7, null]]) {
       await page.evaluate(([d, n]) => { window.day += n - 1; window[d].showTab('play'); window[d].Play.goHome(); }, [dbg, wait]);
-      await expect(page.locator('#td-review-s')).toHaveText('Chưa đến hạn · 1 bài đang chờ');
+      await expect(page.locator('#td-review-s')).toHaveText('1 bài đang chờ');
       await page.evaluate(d => { window.day++; window[d].Play.goHome(); }, dbg);
       await expect(page.locator('#td-review-s')).toHaveText('1 bài đến hạn');
       await page.click('#td-review');
@@ -79,7 +79,7 @@ for (const [dir, dbg, store] of APPS) {
       await page.click('#puz-next');
       await expect(page.locator('#play-home')).toBeVisible();
     }
-    await expect(page.locator('#td-review-s')).toHaveText('Chưa có bài cần ôn');
+    await expect(page.locator('#td-review-s')).toHaveText('Chưa có bài nào');
     expect(errors).toEqual([]);
   });
 }
@@ -87,7 +87,7 @@ for (const [dir, dbg, store] of APPS) {
 test('dữ liệu hỏng hoặc bị sửa: app vẫn chạy, tệp sao lưu sai dạng bị từ chối', async ({ page }) => {
   await page.addInitScript(() => { localStorage.setItem('xq_review', '{"puz:1":{"s":9,"d":"x"}}'); localStorage.setItem('xq_daily', '[1,2]'); });
   const errors = await open(page, 'co-tuong', '__xq');
-  await expect(page.locator('#td-review-s')).toHaveText('Chưa có bài cần ôn');
+  await expect(page.locator('#td-review-s')).toHaveText('Chưa có bài nào');
   await expect(page.locator('#td-daily-s')).toHaveText('Xong 0/3 bài');
   const clean = data => page.evaluate(d => { const r = window.__xq.Backup.clean({ app: 'co-tuong-luyen-tap', version: '2.5.0', exportedAt: new Date().toISOString(), data: d }); return r && Object.keys(r.data); }, data);
   expect(await clean({ review: '{"puz:1":{"s":1,"d":20000},"tac:mabc_3":{"s":0,"d":20001}}', daily: '{"day":20000,"done":["puz:1"],"days":[19999]}' })).toEqual(['review', 'daily']);

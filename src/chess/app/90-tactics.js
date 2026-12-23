@@ -41,7 +41,7 @@
       $('#tac-stats').textContent = total ? 'Đã giải ' + nd + '/' + total + ' bài.' : 'Chưa có dữ liệu bài tập.';
       const mp = this.minePool().length, mt = this.mine.length;
       $('#tac-mine').innerHTML = mt ? '<button class="pz' + (mp ? '' : ' ok') + '" id="tac-mine-go"><span class="pz-n">Lỗi của bạn</span><span class="pz-s">' + mp + ' thế chưa thuộc' + (mp ? ' (' + this.mineDue().length + ' đến hạn ôn)' : '') + ' · ' + (mt - mp) + ' đã thuộc</span></button>'
-        : '<p class="muted">Chơi một ván rồi bấm "Phân tích ván" khi ván kết thúc: các thế bạn đi sai sẽ thành bài tập riêng ở đây.</p>';
+        : '<p class="muted">Phân tích ván đã chơi để có bài từ lỗi của bạn.</p>';
       const mg = $('#tac-mine-go'); if (mg) mg.onclick = () => { const l = this.mineDue().concat(this.minePool()); if (!l.length) { toast('Bạn đã thuộc hết các lỗi đang có. Chơi và phân tích thêm ván mới nhé.'); return; } this.mode = 'free'; this.open(l[0].id); };
       $('#tac-bands').innerHTML = this.BANDS.map((b, i) => '<button class="chip' + (i === this.band ? ' on' : '') + '" data-b="' + i + '">' + b[0] + '</button>').join('');
       $$('#tac-bands .chip').forEach(c => c.onclick = () => { this.band = +c.dataset.b; Store.set('tac_band', this.band); this.renderList(); });
