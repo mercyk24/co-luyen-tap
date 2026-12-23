@@ -228,7 +228,8 @@
       const si = this.si;
       this.reset();
       this.role = 'watch'; this.code = code; this.si = si; this.mySide = 0; this.peerId = NET_PREFIX + code.toLowerCase();
-      this.myId = NET_PREFIX + 'w' + (Math.random().toString(36).slice(2) + '0000000000').slice(0, 10);   // luôn dài 16 ký tự, khác độ dài mã chủ phòng (11) this.token = this.newToken();
+      this.myId = NET_PREFIX + 'w' + (Math.random().toString(36).slice(2) + '0000000000').slice(0, 10);   // luôn dài 16 ký tự, khác độ dài mã chủ phòng (11)
+      this.token = this.newToken();
       this.state = 'joining'; this.status('Đang vào xem phòng ' + code + '…');
       try { await this.openSignal(); } catch (e) {
         if (this.state !== 'joining') return;

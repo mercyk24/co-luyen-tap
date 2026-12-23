@@ -116,6 +116,7 @@ body.game-play #v-play{display:flex;flex-direction:column;justify-content:center
 .tab.on{color:var(--accent)}
 #toast{position:fixed;left:50%;top:12px;transform:translate(-50%,-80px);opacity:0;visibility:hidden;pointer-events:none;max-width:92vw;background:#2a2118;color:#fff;border-radius:12px;padding:10px 14px;font-size:14px;transition:transform .25s,opacity .25s,visibility .25s;z-index:10;box-shadow:0 6px 24px rgba(0,0,0,.3)}
 #toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}#toast.warn{background:#8a3b12}#toast.ok{background:#1f6f4f}
+#update{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:92vw;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 8px 8px 14px;box-shadow:0 6px 24px rgba(0,0,0,.3);z-index:9}
 /* Trang chủ: chọn cách chơi */
 .hero{display:flex;align-items:center;gap:12px;margin:10px 2px 6px}.hero h1{margin:0;font-size:24px}.hero p{margin:0}
 .hero-gl,.gl{flex:none;display:grid;place-items:center;border-radius:50%;background:var(--piece);border:2px solid var(--boardline);font-family:var(--han);font-weight:700;box-shadow:inset 0 0 0 3px var(--piece),inset 0 0 0 5px currentColor}

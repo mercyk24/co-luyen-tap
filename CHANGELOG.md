@@ -2,6 +2,20 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); số phiên bản theo [Semantic Versioning](https://semver.org/lang/vi/).
 
+## [2.4.2] – 2026-12-23
+
+### Thêm
+- Báo "Có bản mới" với nút Cập nhật / Để sau (Cờ Tướng, Cờ Vua, Cờ Vây). Chỉ hiện khi không có ván hay bài đang dở, không tự tải lại trang. App mở lâu ngày thì hỏi bản mới khi quay lại app, nhiều nhất mỗi giờ một lần.
+- Kiểm tra e2e cho việc cập nhật app (`tests/e2e/shared/update.spec.js`).
+
+### Sửa
+- App có thể không bấm được sau khi phát hành bản mới: người mở app lần đầu trong vòng 10 phút trước đó bị lưu trang cũ (từ bộ nhớ đệm HTTP) kèm chính sách nội dung của bản mới. Service worker nay luôn lấy trang từ máy chủ và kiểm tra đúng bản rồi mới dùng.
+- Mất mạng khi đang tải engine: service worker báo lỗi mạng, không còn trả trang HTML thay cho tệp engine.
+- Người xem trận đấu được tạo thẻ phiên mới mỗi lần vào xem (dòng lệnh trước đây bị nằm trong chú thích).
+
+### Thay đổi
+- Nâng `cross-spawn`, `minimatch` (chỉ dùng trong công cụ phát triển) để vá lỗ hổng đã biết.
+
 ## [2.4.1] – 2026-11-27
 
 ### Thay đổi

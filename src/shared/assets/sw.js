@@ -30,7 +30,21 @@ function coi(res, dir) {
   }
   return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
 }
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())); });
+// Cài bản mới. cache: 'reload' = luôn lấy từ máy chủ, bỏ qua bộ nhớ đệm HTTP của trình duyệt (GitHub Pages cho giữ 10 phút).
+// Rồi kiểm tra trang tải về đúng là trang của bản này (có CSP của bản này): trang cũ đi với CSP mới thì mã nhúng bị chặn, app
+// không bấm được. Gặp trang cũ (máy chủ trung gian chưa kịp đổi) thì huỷ lần cài này, bản đang dùng vẫn chạy, lần sau thử lại.
+async function install() {
+  const c = await caches.open(CACHE);
+  try {
+    await c.addAll(ASSETS.map(u => new Request(u, { cache: 'reload' })));
+    for (const d of PAGES) for (const u of [d || './', d + 'index.html']) {
+      const html = await (await c.match(u)).text();
+      if (html.indexOf(CSP[d]) < 0) throw new Error('Trang ' + u + ' chưa phải bản ' + CACHE);
+    }
+  } catch (err) { await caches.delete(CACHE); throw err; }
+  await self.skipWaiting();
+}
+self.addEventListener('install', e => { e.waitUntil(install()); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== ENGINE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const r = e.request;
@@ -46,5 +60,9 @@ self.addEventListener('fetch', e => {
   e.respondWith(caches.match(r, { ignoreSearch: r.mode === 'navigate' }).then(hit => hit ? coi(hit, dir) : fetch(r).then(res => {
     if (res && res.ok) { const copy = res.clone(); caches.open(bucket).then(c => c.put(r, copy)); }
     return coi(res, dir);
-  }).catch(() => caches.match(dir + 'index.html').then(x => coi(x, dir)))));
+  }).catch(err => {
+    // Mất mạng: chỉ lượt mở trang mới được thay bằng trang đã lưu. Tệp khác (engine…) phải báo lỗi, không trả HTML thay cho nó
+    if (r.mode !== 'navigate') throw err;
+    return caches.match(dir + 'index.html').then(x => { if (!x) throw err; return coi(x, dir); });
+  })));
 });

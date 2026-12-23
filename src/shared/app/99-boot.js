@@ -26,6 +26,7 @@
       if (!busy) this.peek = false;
       b.classList.toggle('nav-min', busy && !this.peek);
       b.classList.toggle('game-play', this.cur() === 'play' && Play.screen === 'game');
+      Update.draw();
     },
     init() {
       // Bấm nút tròn: thanh điều hướng hiện ra và giữ nguyên; bấm bất kỳ chỗ nào ngoài thanh thì thu lại thành nút.
@@ -36,6 +37,26 @@
       setInterval(() => this.update(), 300);
       this.update();
     }
+  };
+
+  // Báo có bản mới: service worker mới đã cài xong nhưng trang đang mở vẫn là bản cũ. Tải lại làm mất ván hay bài đang dở,
+  // nên chỉ hiện khi không có gì dang dở, và chỉ tải lại khi người dùng bấm. Bấm "Để sau" thì lần mở app sau tự là bản mới.
+  const Update = {
+    ready: false, checked: Date.now(),
+    init() {
+      const sw = navigator.serviceWorker;
+      let had = !!sw.controller;   // lần đầu mở app cũng có controllerchange, nhưng đó không phải bản mới
+      sw.addEventListener('controllerchange', () => { if (had) { this.ready = true; this.draw(); } had = true; });
+      $('#update-go').onclick = () => location.reload();
+      $('#update-later').onclick = () => { this.ready = false; this.draw(); };
+      // App cài trên điện thoại có thể mở nhiều ngày không tải lại: khi quay lại app thì hỏi bản mới, nhiều nhất mỗi giờ một lần
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden || Date.now() - this.checked < 3600 * 1000) return;
+        this.checked = Date.now();
+        sw.getRegistration().then(r => r && r.update()).catch(() => { /* mất mạng: lần sau hỏi lại */ });
+      });
+    },
+    draw() { $('#update').hidden = !this.ready || Nav.busy() || Play.hasGame(); }
   };
 
   function boot() {
@@ -70,6 +91,7 @@
     document.addEventListener('visibilitychange', () => { if (!document.hidden && Play.net()) Net.wake(); });
     window.addEventListener('online', () => { if (Play.net()) Net.wake(); });
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+      Update.init();
       // Service worker chung đặt ở gốc trang (phục vụ cả trang chủ, cờ tướng, cờ vua)
       navigator.serviceWorker.register('../sw.js', { scope: '../' }).then(() => navigator.serviceWorker.ready).then(() => {
         // Lần đầu (hoặc sau khi cập nhật) trang chưa có tiêu đề COOP/COEP: tải lại một lần để bật engine mạnh.
