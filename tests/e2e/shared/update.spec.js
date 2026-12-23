@@ -51,11 +51,17 @@ const version = page => page.evaluate(() => window.__xq.version);
 // Hỏi bản mới và chờ lượt cài kết thúc hẳn: 'activated' (cài được) hoặc 'redundant' (bị huỷ)
 const checkUpdate = page => page.evaluate(async () => {
   const r = await navigator.serviceWorker.getRegistration();
-  const done = new Promise(ok => r.addEventListener('updatefound', () => {
-    const w = r.installing, end = () => { if (w.state === 'activated' || w.state === 'redundant') ok(w.state); };
-    w.addEventListener('statechange', end); end();
-  }, { once: true }));
-  await r.update().catch(() => { /* cài hỏng */ });
+  // WebKit báo updatefound sau khi update() xong, có khi lúc đó worker đã cài xong và r.installing đã trống: bắt ở cả hai chỗ
+  let watch;
+  const done = new Promise(ok => {
+    watch = w => {
+      if (!w) return;
+      const end = () => { if (w.state === 'activated' || w.state === 'redundant') ok(w.state); };
+      w.addEventListener('statechange', end); end();
+    };
+  });
+  r.addEventListener('updatefound', () => watch(r.installing), { once: true });
+  await r.update().then(() => watch(r.installing), () => { /* cài hỏng */ });
   return done;
 });
 
@@ -97,7 +103,7 @@ test('máy chủ mới đổi một nửa (sw.js mới, trang còn cũ): giữ b
   server.sw = 'new';
   expect(await checkUpdate(page)).toBe('redundant');
   // Lượt cài bản dở dang phải tự dọn bộ nhớ đệm của nó
-  expect(await page.evaluate(() => caches.keys())).toEqual(['xq-' + OLD + '-cu']);
+  await expect.poll(() => page.evaluate(() => caches.keys())).toEqual(['xq-' + OLD + '-cu']);   // WebKit có lúc đang thử cài lại
   await page.reload(); await ready(page);
   expect(await version(page)).toBe(OLD);
 

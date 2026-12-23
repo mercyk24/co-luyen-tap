@@ -4,7 +4,7 @@ Web app luyện cờ (PWA, tiếng Việt), không dùng framework: trang chủ 
 
 ## Lệnh
 
-- `npm ci` – cài công cụ; `npx playwright install chromium` – trình duyệt cho kiểm tra giao diện.
+- `npm ci` – cài công cụ; `npx playwright install chromium webkit` – trình duyệt cho kiểm tra giao diện.
 - `npm run build` – dựng `dist/`. `npm start` – dựng và chạy tại http://localhost:4173.
 - `npm test` – lint + unit + e2e. Phải đạt trước khi commit.
 - `npm run test:unit`, `npm run test:e2e`, `npm run lint` – chạy riêng từng phần.

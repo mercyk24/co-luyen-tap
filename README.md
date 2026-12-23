@@ -77,7 +77,7 @@ Cần Node.js 22 trở lên.
 
 ```bash
 npm ci                           # cài công cụ kiểm tra (ESLint, Playwright)
-npx playwright install chromium  # một lần, để chạy kiểm tra giao diện
+npx playwright install chromium webkit  # một lần, để chạy kiểm tra giao diện
 npm start                        # dựng dist/ và chạy tại http://localhost:4173
 npm test                         # kiểm tra lỗi mã + luật cờ + dữ liệu + giao diện
 ```

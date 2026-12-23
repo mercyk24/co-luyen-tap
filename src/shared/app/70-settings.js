@@ -29,7 +29,7 @@
       this.render();
     },
     render() {
-      $('#bk-now').textContent = 'Trên máy này: ' + this.summary(this.collect().data) + '.';
+      $('#bk-now').textContent = 'Trên máy này: ' + this.summary(this.collect().data) + '. ' + (Keep.at('backup_at') ? 'Sao lưu gần nhất: ' + new Date(Keep.at('backup_at')).toLocaleDateString('vi-VN') + '.' : 'Chưa sao lưu lần nào.');
       $('#bk-confirm').hidden = !this.pending;
       if (this.pending) $('#bk-what').textContent = 'File sao lưu ngày ' + new Date(this.pending.exportedAt).toLocaleString('vi-VN') + ' (phiên bản ' + this.pending.version + '): ' + this.summary(this.pending.data) + '. Khôi phục sẽ thay toàn bộ dữ liệu hiện có trên máy này.';
     },
@@ -39,11 +39,12 @@
       const blob = new Blob([txt], { type: 'application/json' });
       const file = typeof File !== 'undefined' ? new File([blob], name, { type: 'application/json' }) : null;
       if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-        navigator.share({ files: [file], title: name }).catch(() => { /* người dùng huỷ */ });
+        navigator.share({ files: [file], title: name }).then(() => Keep.saved()).catch(() => { /* người dùng huỷ */ });
         return;
       }
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
       document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      Keep.saved();
       toast('Đã tạo file ' + name, 'ok');
     },
     // Tệp sao lưu đến từ bên ngoài nên được kiểm tra kỹ trước khi ghi vào máy: chỉ nhận đúng các mục app dùng,
@@ -93,8 +94,33 @@
       for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf(this.KEY) === 0 && keep.indexOf(k) < 0) old.push(k); }
       old.forEach(k => localStorage.removeItem(k));
       Object.keys(o.data).forEach(k => { if (typeof o.data[k] === 'string') localStorage.setItem(this.KEY + k, o.data[k]); });
+      Store.set('backup_at', Date.now());   // vừa khôi phục nghĩa là đang có tệp sao lưu
       toast('Đã khôi phục dữ liệu. Đang tải lại…', 'ok');
       setTimeout(() => location.reload(), 600);
+    }
+  };
+
+  // Nhắc sao lưu trên trang chủ: chỉ khi đã có kha khá tiến độ và 30 ngày qua chưa sao lưu; bấm "Để sau" thì 30 ngày sau mới nhắc lại.
+  // Hai mốc backup_at, keep_later là của riêng máy này nên không nằm trong GAME.keys (không vào tệp sao lưu).
+  const Keep = {
+    MIN: 10, EVERY: 30 * 86400e3,
+    at(k) { const t = Store.get(k, 0); return typeof t === 'number' && isFinite(t) && t <= Date.now() ? t : 0; },
+    progress() { return ['games', 'puz_done', 'done', 'tac_done', 'les_done'].reduce((n, k) => n + Object.keys(Store.get(k, null) || {}).length, 0); },
+    // Safari trên iPhone / iPad khi app chưa nằm trên Màn hình chính: trình duyệt có thể tự xoá dữ liệu của trang lâu không mở
+    iosTab() {
+      const n = navigator, ios = /iP(hone|ad|od)/.test(n.userAgent) || (/Mac/.test(n.platform) && n.maxTouchPoints > 1);
+      return ios && !n.standalone && !matchMedia('(display-mode: standalone)').matches;
+    },
+    due() { return this.progress() >= this.MIN && Date.now() - Math.max(this.at('backup_at'), this.at('keep_later')) > this.EVERY; },
+    saved() { Store.set('backup_at', Date.now()); Backup.render(); this.render(); },
+    init() {
+      $('#keep-save').onclick = () => Backup.exportFile();
+      $('#keep-later').onclick = () => { Store.set('keep_later', Date.now()); this.render(); };
+    },
+    render() {
+      const show = this.due() && !Play.hasGame(), ios = show && this.iosTab();
+      $('#keep').hidden = !show; $('#keep-ios').hidden = !ios;
+      $('#keep-why').textContent = ios ? 'Safari có thể xoá tiến độ nếu lâu không mở app.' : 'Tiến độ chỉ nằm trên máy này.';
     }
   };
 

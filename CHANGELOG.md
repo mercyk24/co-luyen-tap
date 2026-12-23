@@ -2,6 +2,15 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); số phiên bản theo [Semantic Versioning](https://semver.org/lang/vi/).
 
+## [2.5.2] – 2026-12-23
+
+### Thêm
+- Nhắc sao lưu trên trang chủ khi đã có kha khá tiến độ mà 30 ngày chưa sao lưu; trên iPhone kèm cách chuyển sang app trên Màn hình chính mà không mất tiến độ. Mục Giới thiệu ghi ngày sao lưu gần nhất.
+- Kiểm tra giao diện chạy thêm bằng WebKit, nhân trình duyệt của Safari (trừ các bài chơi qua mạng).
+
+### Sửa
+- Nút tròn mở thanh điều hướng không còn đè lên nút "Xem đáp án" khi giải bài: nút chuyển lên cùng hàng tiêu đề.
+
 ## [2.5.1] – 2026-12-23
 
 ### Thay đổi

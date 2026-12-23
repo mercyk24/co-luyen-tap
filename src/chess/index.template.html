@@ -45,6 +45,12 @@
         <button class="drill" data-go="op"><span class="gl sm">__IC_bP__</span>Khai cuộc</button>
         <button class="drill" data-go="ana"><span class="gl sm">__IC_wB__</span>Phân tích ván</button>
       </div>
+      <div class="card keep" id="keep" hidden>
+        <b>Giữ tiến độ của bạn</b>
+        <p class="muted" id="keep-why"></p>
+        <details class="tip" id="keep-ios"><summary>Cách giữ lâu dài.</summary><p>1. Bấm Sao lưu và lưu vào Tệp. 2. Bấm nút Chia sẻ của Safari, chọn Thêm vào Màn hình chính. 3. Mở app từ biểu tượng mới, vào Giới thiệu, bấm Khôi phục từ file. App trên Màn hình chính có bộ nhớ riêng nên cần bước 3.</p></details>
+        <div class="row"><button class="btn primary" id="keep-save">Sao lưu</button><button class="btn" id="keep-later">Để sau</button></div>
+      </div>
     </div>
     <div class="phead" id="play-head" hidden><button class="btn ic" id="play-back" aria-label="Về trang chủ">‹</button><h1 id="play-title">Đấu với máy</h1></div>
     <div class="card setup" id="ai-setup" hidden>
@@ -319,7 +325,7 @@
       </div>
     </div>
     <h2>Cài lên iPhone</h2>
-    <ul class="tidy"><li>Mở trang bằng Safari, bấm nút Chia sẻ, chọn <b>Thêm vào Màn hình chính</b>.</li><li>Sau lần mở đầu, app chạy được cả khi không có mạng.</li></ul>
+    <ul class="tidy"><li>Mở trang bằng Safari, bấm nút Chia sẻ, chọn <b>Thêm vào Màn hình chính</b>.</li><li>App trên Màn hình chính có bộ nhớ riêng: nếu đã luyện tập trong Safari, hãy sao lưu trước rồi khôi phục trong app mới.</li><li>Sau lần mở đầu, app chạy được cả khi không có mạng.</li></ul>
     <h2>Luật cờ trong app</h2>
     <ul class="tidy">
       <li>Luật cờ vua quốc tế (FIDE): nhập thành, bắt tốt qua đường, phong cấp (chọn Hậu, Xe, Tượng hoặc Mã).</li>
@@ -339,13 +345,13 @@
 </main>
 
 <nav class="tabs">
-  <button class="nav-handle" id="nav-handle" aria-label="Mở thanh điều hướng" title="Mở thanh điều hướng">▦</button>
   <button class="tab" data-tab="play"><b>__IC_wK__</b>Trang chủ</button>
   <button class="tab" data-tab="puz"><b>__IC_wQ__</b>Chiếu hết</button>
   <button class="tab" data-tab="tac"><b>__IC_wN__</b>Chiến thuật</button>
   <button class="tab" data-tab="op"><b>__IC_wP__</b>Khai cuộc</button>
   <button class="tab" data-tab="about"><b>？</b>Giới thiệu</button>
 </nav>
+<button class="nav-handle" id="nav-handle" aria-label="Mở thanh điều hướng" title="Mở thanh điều hướng">▦</button>
 <div id="toast"></div>
 <div id="update" role="status" hidden><span>Có bản mới.</span><button class="btn primary" id="update-go">Cập nhật</button><button class="btn" id="update-later">Để sau</button></div>
 
